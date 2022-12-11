@@ -18,7 +18,7 @@
 ## 重点1：HAproxy和nginx一样，做负载均衡（load balance）  
 &emsp;&emsp;使用了最小连接数的负载均衡策略，即HAproxy会把新的request分配给当前连接数最小的node。  
 &emsp;&emsp;&emsp;&emsp;左边postman每次http请求，都可能分配到和上次不同的node处理  
-&emsp;&emsp;&emsp;&emsp;右边设备device每次mqtt进行连接connect，都可能分配到和上次不同的node处理，但因为mqtt是长连接（用netty管理），connect后每次publish消息，都是同一个node在处理。但如果将该连接disconnect再connect，就可能分配到不同的node去处理。比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接）。  
+&emsp;&emsp;&emsp;&emsp;右边设备device每次mqtt进行连接connect，都可能分配到和上次不同的node处理，但因为mqtt是长连接（用netty管理），connect后每次publish消息，都是同一个node在处理。但如果将该连接disconnect再connect，就可能分配到不同的node去处理。  
 ## 重点2：thingsboard后台节点之间通讯全是用的kafka。  
 kafka的基础理解：  
 1，一个topic有多个partition  
@@ -36,5 +36,15 @@ kafka是异步，http是同步，此处异步转同步的代码实现其他文�
 下图是官网对于消息队列queue（kafka）的文档说明（不想看可忽略）
 ![image](https://user-images.githubusercontent.com/17940498/206898427-4bb8dec2-671d-4e7d-b6c7-4171a58a74fb.png)
 
+# 增加节点后，如何re-hash？是否有一定时间的不可用？
+https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-for-kafka-and-tb-rule-engine-at-runtime-will  
+关于增加节点的操作与影响，官方文档并无说明，我提了个case，被thingsboard的架构师回答了，算是可靠答案了。  
+1，节点发生增删时，其他节点都会通过zookeeper得到通知，进行re-hash，所以partition或service的node数量在各node会得到更新  
+2，增加一个rule-engine节点，因为一部分partition会移到新的node上，而此时旧的node可能还没commit，可能就会出现一个消息被消费了2次。而因为旧的node会停止消费部分partition，新的node会开始消费，这中间可能会有短暂的处理速度的下降。
 
+# 一个节点挂了后会怎样
+比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接）。  
+所以挂了对当前的连接和消息可能会有些影响的，但一般对业务影响不大，另外内部服务间有kafka的commit确认机制与重试机制，这些措施可以保证不会丢数据。
+
+# [该文章的留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
 
