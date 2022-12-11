@@ -34,10 +34,10 @@ kafka是异步，http是同步，此处异步转同步的代码实现其他文�
 &emsp;  
 &emsp;  
 下图是官网对于消息队列queue（kafka）的文档说明（不想看可忽略）  
-官方文档明确说了改设计是可横向扩展与fault tolerant的，但没有提可用性，所以下面两个标题我们分析下
+该图明确说了该架构是可横向扩展与fault tolerant的，但没有提可用性，尤其是涉及re-hash和长连接的情况下，所以下面两个标题我们分析下
 ![image](https://user-images.githubusercontent.com/17940498/206898427-4bb8dec2-671d-4e7d-b6c7-4171a58a74fb.png)
 
-# 增加节点后，如何re-hash？是否有一定时间的不可用？
+# 增加节点后，如何re-hash？是否有部分partition短暂的不可用？
 https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-for-kafka-and-tb-rule-engine-at-runtime-will  
 关于增加节点的操作与影响，官方文档并无说明，我提了个case，被thingsboard的架构师回答了，算是可靠答案了。  
 1，节点发生增删时，其他节点都会通过zookeeper得到通知，进行re-hash，所以partition或service的node数量在各node会得到更新  
@@ -45,7 +45,7 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 
 # 一个节点挂了后会怎样
 比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接，不能连接失败就立刻重连）。  
-所以挂了对当前的连接和消息可能会有些影响的，但一般对业务影响不大，另外内部服务间有kafka的commit确认机制与重试机制，这些措施可以保证不会丢数据。
+所以挂了对当前的连接和消息可能会有些影响的，但一般对业务影响不大。另外内部服务间有kafka的commit确认机制与一些重试机制，这些措施可以保证不会丢数据。
 
 # 其他架构方案思考
 在http和mqtt接入的node也可以使用一致性hash的设计，使同一deviceId的数据在同一节点处理，也就是client连接到任意一个node，该node计算hash后，如果不在该node自己，再将该设备的连接重定向到其一致性hash应该连接到node上。  
