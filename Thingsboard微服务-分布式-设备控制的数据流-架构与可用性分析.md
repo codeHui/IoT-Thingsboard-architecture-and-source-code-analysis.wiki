@@ -53,7 +53,7 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 大家都有什么想法或想讨论的，欢迎最下方点击留言！
 
 部分重要定位日志截图：    
-1，一致性hash代码，根据deviceId算出hash再除以分区partition数量
+1，一致性hash代码，根据deviceId算出hash再除以分区partition数量取余数
 ![image](https://user-images.githubusercontent.com/17940498/206903205-a2ca931d-cc4d-4f3f-9dab-a6b5b687b753.png)
 
 2，redis中device的session保存了该设备连接到了哪个node（因为用了非明文的protobuf,第二张图是proto骨架文件，所以看到的大部分是乱码)
