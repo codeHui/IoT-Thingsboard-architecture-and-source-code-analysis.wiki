@@ -49,7 +49,7 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 # 其他架构方案思考
 在http和mqtt接入的node也可以使用一致性hash的设计，使同一deviceId的数据在同一节点处理，也就是client连接到任意一个node，该node计算hash后，如果不在该node自己，再将该设备的连接重定向到其一致性hash应该连接到node上。  
 
-大家都有什么想法，欢迎留言
+大家都有什么想法或想讨论的，欢迎最下方点击留言！
 
 部分重要定位日志截图：    
 1，一致性hash代码，根据deviceId算出hash再除以分区partition数量
