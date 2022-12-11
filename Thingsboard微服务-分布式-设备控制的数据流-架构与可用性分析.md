@@ -27,7 +27,7 @@ kafka的基础理解：
 ## 重点3：一致性hash算法的应用，保证一个device的数据分配到同一个节点  
 &emsp;&emsp;作用：保证同一个设备的数据只会在一个node上处理  
 &emsp;&emsp;应用在何处：图中间的rule-engine  
-&emsp;&emsp;为什么要保证同一个设备的数据都在一个node处理：rule-engine是有状态的服务，同时用了actor模式，每一个device就是一个deviceActor对象，比如如图，只有rule-engine-1知道requestId为5的请求的原始请求node是tb-core-1，rule-engine-2并不知道（该信息应该是保存在内存中的，还没从源码100%确定）；这样一个设备的数据只保存在一个node中，也防止了内存爆炸，其实mqtt-transport服务也一样，如果有10万netty管理的mqtt长连接，那5万在node1,5万在node2。
+&emsp;&emsp;为什么要保证同一个设备的数据都在一个node处理：rule-engine是有状态的服务，同时用了actor模式，每一个device就是一个deviceActor对象，比如如图，只有rule-engine-1知道requestId为5的请求的原始请求node是tb-core-1从而完成response的业务，rule-engine-2并不知道（该信息应该是保存在内存中的，还没从源码100%确定）；这样一个设备的数据只保存在一个node中，也防止了内存爆炸，其实mqtt-transport服务也一样，如果有10万netty管理的mqtt长连接，那5万在node1,5万在node2。
 ## 重点4：异步转同步的代码实现
 kafka是异步，http是同步，此处异步转同步的代码实现其他文章分享
 
@@ -43,11 +43,11 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 2，增加一个rule-engine节点，因为一部分partition会移到新的node上，而此时旧的node可能还没commit，可能就会出现一个消息被消费了2次。而因为旧的node会停止消费部分partition，新的node会开始消费，这中间可能会有短暂的处理速度的下降。
 
 # 一个节点挂了后会怎样
-比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接）。  
+比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接，不能连接失败就立刻重连）。  
 所以挂了对当前的连接和消息可能会有些影响的，但一般对业务影响不大，另外内部服务间有kafka的commit确认机制与重试机制，这些措施可以保证不会丢数据。
 
 # 其他架构方案思考
-在http和mqtt接入的node也可以使用一致性hash的设计，使同一deviceId的数据在同一节点处理，也就是client连接到任意一个node，该node计算hash后，将该设备的连接重定向到其一致性hash应该连接到node上。  
+在http和mqtt接入的node也可以使用一致性hash的设计，使同一deviceId的数据在同一节点处理，也就是client连接到任意一个node，该node计算hash后，如果不在该node自己，再将该设备的连接重定向到其一致性hash应该连接到node上。  
 
 大家都有什么想法，欢迎留言
 
