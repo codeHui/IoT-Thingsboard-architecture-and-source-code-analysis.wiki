@@ -27,13 +27,13 @@ kafka的基础理解：
 ## 重点3：一致性hash算法的应用，保证一个device的数据分配到同一个节点  
 &emsp;&emsp;作用：保证同一个设备的数据只会在一个node上处理  
 &emsp;&emsp;应用在何处：图中间的rule-engine  
-&emsp;&emsp;为什么要保证同一个设备的数据都在一个node处理：rule-engine是有状态的服务，同时用了actor模式，每一个device就是一个deviceActor对象，比如如图，只有rule-engine-1知道requestId为5的请求的原始请求node是tb-core-1从而完成response的业务，rule-engine-2并不知道（该信息应该是保存在内存中的，还没从源码100%确定）；这样一个设备的数据只保存在一个node中，也防止了内存爆炸，其实mqtt-transport服务也一样，如果有10万netty管理的mqtt长连接，那5万在node1,5万在node2。
+&emsp;&emsp;为什么要保证同一个设备的数据都在一个node处理：rule-engine是有状态的服务，同时用了actor模式，每一个device就是一个deviceActor对象，比如如图，只有rule-engine-1知道requestId为5的请求的原始请求node是tb-core-1从而完成response的业务，rule-engine-2并不知道（该信息应该是保存在内存中的，还没从源码100%确定）；这样一个设备的数据只保存在一个node中，也防止了内存爆炸，其实mqtt-transport服务也一样，如果有4千netty管理的mqtt长连接，那2千在node1,2千在node2。
 ## 重点4：异步转同步的代码实现
 kafka是异步，http是同步，此处异步转同步的代码实现其他文章分享
 
 &emsp;  
 &emsp;  
-下图是官网对于消息队列queue（kafka）的文档说明（不想看可忽略）
+下图是官网对于消息队列queue（kafka）的文档说明（不想看可忽略）  
 官方文档明确说了改设计是可横向扩展与fault tolerant的，但没有提可用性，所以下面两个标题我们分析下
 ![image](https://user-images.githubusercontent.com/17940498/206898427-4bb8dec2-671d-4e7d-b6c7-4171a58a74fb.png)
 
