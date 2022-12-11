@@ -56,7 +56,7 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 ![image](https://user-images.githubusercontent.com/17940498/206902958-9fa51564-3003-47ff-9fdd-534c721f7ca9.png)
 ![image](https://user-images.githubusercontent.com/17940498/206903103-513e2459-24d7-480d-b8ca-c245f057e03f.png)
 
-2，一致性hash代码
+2，一致性hash代码，根据deviceId算出hash再除以分区partition数量
 ![image](https://user-images.githubusercontent.com/17940498/206903205-a2ca931d-cc4d-4f3f-9dab-a6b5b687b753.png)
 
 3，将节点通过notification的topic，发给特点的node
