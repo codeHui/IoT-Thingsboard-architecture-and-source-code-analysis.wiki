@@ -1,7 +1,7 @@
 本文来分析：【前端或Postman通过rpc API(http)控制mqtt设备】在分布式集群下的架构与流程
 
 下图是官网的微服务架构图  
-&emsp;&emsp;问题：一般理想而标准的微服务，应该设计为无状态（stateless）的，比如一个服务（后面用service表示，如图中的tb-core服务）的集群（cluster）由2个节点（后面用node表示）组成，那么每次请求一个service时，应该可以路由到service下的任意一个node去处理（不同node都应是一样的处理结果）。但thingsboard其实并不是一个stateless的微服务，从该图看不出数据在service间是怎么传递的。网络上也找不到有分析该过程的文章（如有请留言发给我），为此我画了下面的图去分析。
+&emsp;&emsp;问题：一般普通（没长连接+发布订阅）、理想而标准的微服务，应该设计为无状态（stateless）的且服务间单向调用。无状态就比如一个服务（后面用service表示，如图中的tb-core服务）的集群（cluster）由2个节点（后面用node表示）组成，那么每次请求一个service时，应该可以路由到service下的任意一个node去处理（不同node都应是一样的处理结果）。但thingsboard其实并不是一个stateless的微服务，也非单向rpc调用，从该图看不出数据在service间是怎么传递的。网络上也找不到有分析该过程的文章（如有请留言发给我），为此我画了下面的图去分析。
 ![image](https://user-images.githubusercontent.com/17940498/206887526-591f7a79-6ca4-414b-8f08-6a23b20ed2df.png)  
 # 【前端或Postman通过rpc API(http)控制mqtt设备】分布式流程   
 下图的3个service和上图红线中的3个service对应，但细致到了node与node间通讯的topic与路径，后面针对该图进行分析
