@@ -46,5 +46,10 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 比如mqtt-transport-1的node挂了，设备端的连接就断了，需要设备端有重连机制（为了防止大量设备断开服务器，同时向服务器进行connect，瞬时高峰可能会把其他node请求挂了形成雪崩效应，设备端应该有指数退避+随机数的设计，即5秒连不上服务器，下次10秒连接）。  
 所以挂了对当前的连接和消息可能会有些影响的，但一般对业务影响不大，另外内部服务间有kafka的commit确认机制与重试机制，这些措施可以保证不会丢数据。
 
+# 其他架构方案思考
+在http和mqtt接入的node也可以使用一致性hash的设计，使同一deviceId的数据在同一节点处理，也就是client连接到任意一个node，该node计算hash后，将该设备的连接重定向到其一致性hash应该连接到node上。  
+
+大家都有什么想法，欢迎留言
+
 # [该文章的留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
 
