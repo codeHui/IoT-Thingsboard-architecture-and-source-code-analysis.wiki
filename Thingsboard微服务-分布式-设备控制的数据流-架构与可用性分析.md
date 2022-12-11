@@ -62,4 +62,4 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 3，将节点通过notification的topic，发给特点的node
 ![image](https://user-images.githubusercontent.com/17940498/206903040-b38575b0-2f14-4748-8df4-5808b2abdcb4.png)
 
-# [该文章的留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
+# [该文章的留言讨论区，欢迎留言相互讨论](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
