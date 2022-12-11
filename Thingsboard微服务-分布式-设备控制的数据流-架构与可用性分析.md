@@ -15,7 +15,7 @@
 6，rule-engine-1通过notification的topic把消息发给tb-core-1  
 7，tb-core-1通过deviceId和requestId，将http进行响应（kafka是异步，http是同步，此处异步转同步的代码实现其他文章分享）  
 
-## 重点1：HAproxy和nginx一样，做负载均衡（load balance）  
+## 重点1：HAproxy（和nginx一样)做负载均衡, 随机分配节点 
 &emsp;&emsp;使用了最小连接数的负载均衡策略，即HAproxy会把新的request分配给当前连接数最小的node。  
 &emsp;&emsp;&emsp;&emsp;左边postman每次http请求，都可能分配到和上次不同的node处理  
 &emsp;&emsp;&emsp;&emsp;右边设备device每次mqtt进行连接connect，都可能分配到和上次不同的node处理，但因为mqtt是长连接（用netty管理），connect后每次publish消息，都是同一个node在处理。但如果将该连接disconnect再connect，就可能分配到不同的node去处理。  
@@ -24,7 +24,7 @@ kafka的基础理解：
 1，一个topic有多个partition  
 2，一个消息只会被consumer group中的一个consumer消费  
 3，一个partition只会被一个consumer消费   
-## 重点3：一致性hash算法的应用  
+## 重点3：一致性hash算法的应用，保证一个device的数据分配到同一个节点  
 &emsp;&emsp;作用：保证同一个设备的数据只会在一个node上处理  
 &emsp;&emsp;应用在何处：图中间的rule-engine  
 &emsp;&emsp;为什么要保证同一个设备的数据都在一个node处理：rule-engine是有状态的服务，同时用了actor模式，每一个device就是一个deviceActor对象，比如如图，只有rule-engine-1知道requestId为5的请求的原始请求node是tb-core-1，rule-engine-2并不知道（该信息应该是保存在内存中的，还没从源码100%确定）；这样一个设备的数据只保存在一个node中，也防止了内存爆炸，其实mqtt-transport服务也一样，如果有10万netty管理的mqtt长连接，那5万在node1,5万在node2。
