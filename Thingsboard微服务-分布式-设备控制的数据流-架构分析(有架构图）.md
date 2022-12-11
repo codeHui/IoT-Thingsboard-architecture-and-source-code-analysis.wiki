@@ -34,6 +34,7 @@ kafka是异步，http是同步，此处异步转同步的代码实现其他文�
 &emsp;  
 &emsp;  
 下图是官网对于消息队列queue（kafka）的文档说明（不想看可忽略）
+![image](https://user-images.githubusercontent.com/17940498/206898427-4bb8dec2-671d-4e7d-b6c7-4171a58a74fb.png)
 
 
 
