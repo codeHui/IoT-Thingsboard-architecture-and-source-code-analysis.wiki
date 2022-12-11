@@ -51,9 +51,7 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 
 大家都有什么想法，欢迎留言
 
-# [该文章的留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
-
-部分定位日志
+部分定位日志  
 1，redis中device的session保存了该设备连接到了哪个node，因为用了非明文的protobuf，所以看到的大部分是乱码
 ![image](https://user-images.githubusercontent.com/17940498/206902958-9fa51564-3003-47ff-9fdd-534c721f7ca9.png)
 ![image](https://user-images.githubusercontent.com/17940498/206903103-513e2459-24d7-480d-b8ca-c245f057e03f.png)
@@ -63,3 +61,5 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 
 3，将节点通过notification的topic，发给特点的node
 ![image](https://user-images.githubusercontent.com/17940498/206903040-b38575b0-2f14-4748-8df4-5808b2abdcb4.png)
+
+# [该文章的留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
