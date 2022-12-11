@@ -1,4 +1,3 @@
-Welcome to the IoT-Thingsboard-architecture-and-source-code-analysis wiki!
 本文来分析：【前端或Postman通过rpc API(http)控制设备】在分布式集群下的架构与流程
 
 下图是官网的微服务架构图
