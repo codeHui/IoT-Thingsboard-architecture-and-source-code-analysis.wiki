@@ -24,6 +24,7 @@ kafka的基础理解：
 1，一个topic有多个partition  
 2，一个消息只会被consumer group中的一个consumer消费  
 3，一个partition只会被一个consumer消费   
+zookeeper的基础理解：kafka以及thingsboard的微服务都是用zookeeper做服务注册发现，实现了基于客户端的负载均衡（客户端知道要调用的service有哪几个node（service的node数量有变化会通知到客户端），所以负载均衡的策略逻辑在客户端实现）。相对于基于服务端的负载均衡(如客户端只用配置个域名，域名后有几个节点及均衡策略客户端不用管)，基于客户端的方案使客户端代码更复杂，但整体更高效）  
 ## 重点3：一致性hash算法的应用，保证一个device的数据分配到同一个节点  
 &emsp;&emsp;作用：保证同一个设备的数据只会在一个node上处理  
 &emsp;&emsp;应用在何处：图中间的rule-engine  
