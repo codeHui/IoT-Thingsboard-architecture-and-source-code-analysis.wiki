@@ -15,4 +15,4 @@ Kafka有partition，最终子类实现时，topic是tb_rule_engine_main，而par
 notification的消息只会发给制定的一个node（.tb-core-1），相当于消费组里只有一个消费者
 ![image](https://user-images.githubusercontent.com/17940498/207048938-afe6e4a2-f1b0-4473-9a50-3599abf4567b.png)
 
-# [该文章的留言讨论区，欢迎留言相互讨论](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/4)
+# [留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/4)
