@@ -6,7 +6,7 @@
 
 # 2，源码
 源码中有两个文件名有mqtt，第一处是netty-mqtt，该处是netty实现的mqtt客户端，用于rule-engine组件以及单元测试中，并不是mqtt服务端的代码
-## mqtt 服务器（也就tb-mqtt-transport(微服务模式)）启动的代码分析
+## mqtt 服务器（也就tb-mqtt-transport(微服务模式)）启动与设备上报状态消息的代码分析
 ![image](https://user-images.githubusercontent.com/17940498/207058072-86764e88-143d-4e6e-9f2d-1a5f05682a3c.png)
 ![image](https://user-images.githubusercontent.com/17940498/207058607-ae3460d9-a2d2-4cd1-88b2-beaad3238bbe.png)
 用@PostConstruct注解初始化，这个类就是标准的Netty服务器启动的代码了。  
