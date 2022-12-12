@@ -7,8 +7,9 @@ Kafka有partition，最终子类实现时，topic是tb_rule_engine_main，而par
 
 而main是什么？  
 ‘tb_rule_engine.main’ 是一般消息  
-‘tb_rule_engine.hp’ 是 high priority 高优先级消息.   
+‘tb_rule_engine.hp’ 是 high priority 高优先级消息.（如下图源码，highPriorityMsgs里有消息，就不会处理normalPriorityMsgs的消息，从而实现消息处理的优先级）   
 ‘tb_rule_engine.sq’ 是sequence有顺序的消息（会牺牲性能）
+![image](https://user-images.githubusercontent.com/17940498/207049412-7b447258-6fb0-4548-a156-0078d13e0a5c.png)
 
 .notification是什么？  
 notification的消息只会发给制定的一个node（.tb-core-1），相当于消费组里只有一个消费者
