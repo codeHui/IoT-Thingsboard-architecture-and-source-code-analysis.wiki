@@ -33,6 +33,6 @@ sendToRuleEngine，开始通过消息队列kafka把消息发给rule-engine的微
 ![image](https://user-images.githubusercontent.com/17940498/207062908-339550be-fe1d-47fa-944a-cce8a820ad8c.png)
 ![image](https://user-images.githubusercontent.com/17940498/207063060-622b1f58-f48c-4190-b674-ce26c4647126.png)
 再往下就kafka源码了
-
+# [留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/5)
 
 
