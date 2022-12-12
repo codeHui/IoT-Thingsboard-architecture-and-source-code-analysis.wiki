@@ -25,6 +25,14 @@ bossGroupThreadCount核心线程数，workerGroupThreadCount工作线程数，bi
 ![image](https://user-images.githubusercontent.com/17940498/207061309-f1e2997a-fa2f-4e28-bc8c-e7b96a696380.png)
 我们选择设备上报的Telemetry状态消息继续（也就是'v1/devices/me/telemetry'这个topic，比如温度计每分钟上报一次温度）
 ![image](https://user-images.githubusercontent.com/17940498/207061398-be3ee480-ef4f-4a0d-af23-663a224b5948.png)
+![image](https://user-images.githubusercontent.com/17940498/207062200-f35f344f-da3c-4cb6-9f30-9abc0fff6a3f.png)
+sendToRuleEngine，开始通过消息队列kafka把消息发给rule-engine的微服务
+![image](https://user-images.githubusercontent.com/17940498/207062385-9193f748-dd00-450f-907f-baf781ba00b5.png)
+![image](https://user-images.githubusercontent.com/17940498/207062725-56296403-0355-4c88-9f02-a6246276c663.png)
+![image](https://user-images.githubusercontent.com/17940498/207062835-e2d6a994-4229-4515-ad0b-8a696a406b43.png)
+![image](https://user-images.githubusercontent.com/17940498/207062908-339550be-fe1d-47fa-944a-cce8a820ad8c.png)
+![image](https://user-images.githubusercontent.com/17940498/207063060-622b1f58-f48c-4190-b674-ce26c4647126.png)
+再往下就kafka源码了
 
 
 
