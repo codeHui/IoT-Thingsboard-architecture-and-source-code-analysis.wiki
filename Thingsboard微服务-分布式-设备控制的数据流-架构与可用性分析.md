@@ -65,4 +65,5 @@ https://stackoverflow.com/questions/74650502/for-microservice-how-to-add-nodes-f
 ![image](https://user-images.githubusercontent.com/17940498/206903040-b38575b0-2f14-4748-8df4-5808b2abdcb4.png)
 
 # 细节补充（一周内补充部分细节）
+["tb_rule_engine.main.3"，"tb_core.notification.tb-core-1",消息队列 kafka topic 设计](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/wiki/Thingsboard-%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97-kafka-topic-%E8%AE%BE%E8%AE%A1)
 # [该文章的留言讨论区，欢迎留言相互讨论](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/1)
