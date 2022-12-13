@@ -33,6 +33,13 @@ sendToRuleEngine，开始通过消息队列kafka把消息发给rule-engine的微
 ![image](https://user-images.githubusercontent.com/17940498/207062908-339550be-fe1d-47fa-944a-cce8a820ad8c.png)
 ![image](https://user-images.githubusercontent.com/17940498/207063060-622b1f58-f48c-4190-b674-ce26c4647126.png)
 再往下就kafka源码了
+# 3，如何设置代理
+这是haproxy的配置，通过用docker自带的域名解析器（resolver）工具，去将tb-mqtt-transport1解析成这个node的ip
+![image](https://user-images.githubusercontent.com/17940498/207201429-67ef3489-1136-4509-a017-a06a938cd186.png)
+这是docker-compose的配置，通过links配置，给haproxy能够查到tb-mqtt-transport1 ip的权限
+![image](https://user-images.githubusercontent.com/17940498/207201734-47afe22b-b5af-401a-891b-00fa4fea7a62.png)
+
+
 # [留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/5)
 
 
