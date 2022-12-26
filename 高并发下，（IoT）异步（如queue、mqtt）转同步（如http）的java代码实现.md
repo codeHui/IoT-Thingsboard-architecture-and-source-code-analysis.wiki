@@ -7,8 +7,12 @@
 3，所以服务器做了一个异步转同步的功能，那么该功能用Java如何实现？
 
 ## 方案一：用锁实现
-该场景其实就是需要实现一个阻塞等待的功能，可以用java的锁实现（wait() and notify() Methods in Java），而锁的对象就是标志这一个请求响应过程的id，比如 (deviceId + transactionId).intern() 作为锁。下面拿控制设备开关（如开灯）示例下  
-1，服务器收到打开deviceId的灯的http请求后，为该次请求生产了一个消息id transactionId，然后带着该transactionId通过mqtt给灯发送控制命令，然后用(deviceId + transactionId).intern()作为锁将线程阻塞wait（timeout超时时间）
-2，deviceId的灯收到transactionId的控制消息后，完成开灯，然后通过mqtt发布带有该transactionId的控制成果的消息
-3，服务器收到deviceId的灯通过mqtt异步返回的带有transactionId的消息后，用一个Map作为临时存储设备响应消息的容器（key就是(deviceId + transactionId).intern()， value就是设备响应的消息），然后该线程拿到(deviceId + transactionId).intern() 的锁，然后notifyAll()后该线程就结束了。  
-4，然后第1步中的线程就被notify，从Map中get key为(deviceId + transactionId).intern()的值就是设备响应的消息，然后该线程返回http请求，结束，通过线程间通讯完成了异步转同步  
+该场景其实就是需要实现一个阻塞等待的功能，可以用java的锁实现（wait() and notify() Methods in Java），而锁的对象就是标志这一个请求响应过程的id，比如 (deviceId + transactionId).intern() 作为锁。下面拿控制设备开关（如开灯）示例下   
+1，服务器收到打开deviceId的灯的http请求后，为该次请求生产了一个消息id transactionId，然后带着该transactionId通过mqtt给灯发送控制命令，然后用(deviceId + transactionId).intern()作为锁将线程阻塞wait（timeout超时时间）  
+2，deviceId的灯收到transactionId的控制消息后，完成开灯，然后通过mqtt发布带有该transactionId的控制成果的消息  
+3，服务器收到deviceId的灯通过mqtt异步返回的带有transactionId的消息后，用一个Map作为临时存储设备响应消息的容器（key就是(deviceId + transactionId).intern()， value就是设备响应的消息），然后该线程拿到(deviceId + transactionId).intern() 的锁，然后notifyAll()后该线程就结束了。    
+4，然后第1步中的线程就被notify，从Map中get key为(deviceId + transactionId).intern()的值就是设备响应的消息，然后该线程返回http请求，结束，通过线程间通讯完成了异步转同步   
+## 方案二：用异步servlet实现
+本文标题是“高并发下”，也就是如果同时有1000个请求控制设备，而每次控制需要10秒（物联网比查数据库慢太多了）才能响应，那么并发就是1000，但tps只有1000/10=100。   
+如果方案一达到该并发量，就需要起1000个线程同时阻塞，而java的线程是非常耗性能的，如果按一个线程1M算，1000个线程内存就需要1000M多，光内存就吃不消，再考虑线程切换的性能消耗等就更不行了。  
+所以本次推荐的方案就是利用servlet3.0的异步去实现，也就是上面方案一的第一步完成时，线程就会被回收到线程池，而不会阻塞。从而在高并发且高IO的场景下，使用少量线程处理大量请求，极大提高单机并发能力  
