@@ -34,7 +34,7 @@ scheduleToRuleEngineTimeout 为该次控制设置一个超时时间，比如如�
 
 ================================================================================  
 上面過程完成了向设备发送消息  
-当设备异步回复消息后，由该方法接收到消息，从localToRuleEngineRpcRequests的ConcurrentMap<UUID, Consumer<FromDeviceRpcResponse>>中获取consumer（fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)）并accept，最终通过reply方法中的DeferredResult.setResult设置servlet返回结果，http进行结果响应
+当设备异步回复消息后，由该方法接收到消息（消息来自消息队列），从localToRuleEngineRpcRequests的ConcurrentMap<UUID, Consumer<FromDeviceRpcResponse>>中获取consumer（fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)）并accept，最终通过reply方法中的DeferredResult.setResult设置servlet返回结果，http进行结果响应
 ![image](https://user-images.githubusercontent.com/17940498/209895469-cfaf2aab-2bc7-48da-834c-d592b80f837c.png)
 ![image](https://user-images.githubusercontent.com/17940498/209895895-d52838b6-9f3f-4ade-8927-c181336ec1d7.png)
   
