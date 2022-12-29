@@ -26,8 +26,8 @@ http的path是 /twoway/{deviceId}，twoway代表要返回设备的响应，devic
 ![image](https://user-images.githubusercontent.com/17940498/209894319-7e428430-f3c2-45c6-b5f2-aee5798410a8.png)
 ![image](https://user-images.githubusercontent.com/17940498/209895372-f017de2a-7fad-47ea-9ea6-5b9ae51424dd.png)
 
-sendRpcRequestToRuleEngine
-scheduleToRuleEngineTimeout
+sendRpcRequestToRuleEngine 将控制设备的消息发到消息队列（微服务下用kafka）
+scheduleToRuleEngineTimeout 为该次控制设置一个超时时间，比如如果10秒内设备没有响应，http就返回控制超时（定时任务也不多占用线程，只会在触发执行时才会占用线程资源）
 ![image](https://user-images.githubusercontent.com/17940498/209894584-0977fbc2-4824-43e4-aef2-33cee6115ba8.png)  
 
 ========  
