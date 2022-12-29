@@ -20,6 +20,21 @@
 这里我们拿Thingsboard的源码示例：  
 http的path是 /twoway/{deviceId}，twoway代表要返回设备的响应，deviceId为要控制的设备
 ![image](https://user-images.githubusercontent.com/17940498/209547292-6490f567-c31d-4cb6-a539-f1d89c248f19.png)  
-这里用UUID.randomUUID()为该次请求生成了id，就可以作为我们上面说的transactionId
-![image](https://user-images.githubusercontent.com/17940498/209547554-0ec0c6e5-0713-435c-a7eb-63c48bacd4b5.png)
+这里用UUID.randomUUID()为该次请求生成了id，可以用作为我们上面说的transactionId
+這個方法中response直接返回了，
+注意fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)的result，下文设备回复时会用到
+![image](https://user-images.githubusercontent.com/17940498/209894319-7e428430-f3c2-45c6-b5f2-aee5798410a8.png)
+![image](https://user-images.githubusercontent.com/17940498/209895372-f017de2a-7fad-47ea-9ea6-5b9ae51424dd.png)
+
+sendRpcRequestToRuleEngine
+scheduleToRuleEngineTimeout
+![image](https://user-images.githubusercontent.com/17940498/209894584-0977fbc2-4824-43e4-aef2-33cee6115ba8.png)  
+
+========  
+上面過程完成了向设备发送消息  
+当设备异步回复消息后，由改方法接收到消息，从localToRuleEngineRpcRequests的ConcurrentMap<UUID, Consumer<FromDeviceRpcResponse>>中获取consumer（fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)）并accept，最终通过reply方法中的DeferredResult.setResult设置servlet返回结果，http进行结果响应
+![image](https://user-images.githubusercontent.com/17940498/209895469-cfaf2aab-2bc7-48da-834c-d592b80f837c.png)
+![image](https://user-images.githubusercontent.com/17940498/209895895-d52838b6-9f3f-4ade-8927-c181336ec1d7.png)
+
+
 
