@@ -18,11 +18,11 @@
 所以本次推荐的方案就是利用servlet3.0的异步去实现，也就是上面方案一的第一步完成时，线程就会被回收到线程池，而不会阻塞。从而在高并发且高IO的场景下，使用少量线程处理大量请求，极大提高单机并发能力。  
 
 这里我们拿Thingsboard的源码示例：  
-http的path是 /twoway/{deviceId}，twoway代表要返回设备的响应，deviceId为要控制的设备
+http的path是 /twoway/{deviceId}，twoway代表要返回设备的响应，deviceId为要控制的设备  
 ![image](https://user-images.githubusercontent.com/17940498/209547292-6490f567-c31d-4cb6-a539-f1d89c248f19.png)  
-这里用UUID.randomUUID()为该次请求生成了id，可以用作为我们上面说的transactionId
-這個方法中response直接返回了，
-注意fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)的result，下文设备回复时会用到
+这里用UUID.randomUUID()为该次请求生成了id，可以用作为我们上面说的transactionId  
+這個方法中return response后就释放线程了（重点，return response是异步的，即没有等待设备响应消息后才return。下面的sendRpcRequestToRuleEngine（把消息发到队列就完了（很快），不会等设备响应）和scheduleToRuleEngineTimeout（设置一个定时，不sleep，不占用线程资源，不阻塞线程）均为异步操作）   
+注意fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)的result，下文设备回复时会用到  
 ![image](https://user-images.githubusercontent.com/17940498/209894319-7e428430-f3c2-45c6-b5f2-aee5798410a8.png)
 ![image](https://user-images.githubusercontent.com/17940498/209895372-f017de2a-7fad-47ea-9ea6-5b9ae51424dd.png)
 
@@ -30,11 +30,16 @@ sendRpcRequestToRuleEngine 将控制设备的消息发到消息队列（微服�
 scheduleToRuleEngineTimeout 为该次控制设置一个超时时间，比如如果10秒内设备没有响应，http就返回控制超时（定时任务也不多占用线程，只会在触发执行时才会占用线程资源）
 ![image](https://user-images.githubusercontent.com/17940498/209894584-0977fbc2-4824-43e4-aef2-33cee6115ba8.png)  
 
-========  
+================================================================================  
 上面過程完成了向设备发送消息  
 当设备异步回复消息后，由改方法接收到消息，从localToRuleEngineRpcRequests的ConcurrentMap<UUID, Consumer<FromDeviceRpcResponse>>中获取consumer（fromDeviceRpcResponse -> reply(new LocalRequestMetaData(rpcRequest, currentUser, result), fromDeviceRpcResponse, timeoutStatus, noActiveConnectionStatus)）并accept，最终通过reply方法中的DeferredResult.setResult设置servlet返回结果，http进行结果响应
 ![image](https://user-images.githubusercontent.com/17940498/209895469-cfaf2aab-2bc7-48da-834c-d592b80f837c.png)
 ![image](https://user-images.githubusercontent.com/17940498/209895895-d52838b6-9f3f-4ade-8927-c181336ec1d7.png)
+  
+  
+备注：DeferredResult（重点），Google Futures工具类，java8 函数式编程  的知识在本文并未详细讲解，大家可以通过百度有很多其他文章进行学习
 
-
-
+## 集群横向扩展
+上面的方案二大大提高了单机并发能力，但极限并发，还得支持集群横向扩展  
+这里的实现方案也很多，比如不同节点通过不同的id，将消息进行路由（通过queue的topic或partition分区进行消息路由等，做到一个节点，只接收和处理自己需要的设备数据）；比如自适应hash算法（消息队列自己的集群扩展都利用了该算法）  
+比如有1万个设备，5个节点，每分钟1万条数据：如按设备区分（节点可以有设备状态），那做到每个节点只处理2000个设备，或者按消息区分（节点要做到无设备状态，否则一个节点内存存1万个设备的状态，就要内存爆炸的问题了），那做到每个节点每分钟只处理2000条数据
