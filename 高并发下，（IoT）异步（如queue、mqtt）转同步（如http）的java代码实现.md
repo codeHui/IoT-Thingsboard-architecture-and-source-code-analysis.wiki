@@ -52,3 +52,4 @@ scheduleToRuleEngineTimeout 为该次控制设置一个超时时间，比如如�
   
 
 最后，异步转同步不只IoT有这样的场景，本文对Java的实现做了实现思路的分析，大家也可以考虑其他语言的方案，后续有时间可能会对该文章进行优化，感谢star支持
+# [留言讨论区](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/issues/6)
