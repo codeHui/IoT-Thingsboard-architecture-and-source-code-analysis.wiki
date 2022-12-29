@@ -6,6 +6,10 @@
 2，右边是队列，是异步的。或者我们从设备角度看，设备用发布订阅模式的mqtt长连接协议连接服务器，和服务器的通讯是异步的  
 3，所以服务器做了一个异步转同步的功能，那么该功能用Java如何实现？
 
+## 方案零：http轮训+redis存储设备响应信息 实现
+网上也有很多http轮训的方案，比如设备响应就存到分布式存储redis中，http每1.5秒轮训一次，10秒超时
+但轮训是有延迟的，对客户端不能及时响应结果，本文就不建议了
+
 ## 方案一：用锁实现
 该场景其实就是需要实现一个阻塞等待的功能，可以用java的锁实现（wait() and notify() Methods in Java），而锁的对象就是标志这一个请求响应过程的id，比如 (deviceId + transactionId).intern() 作为锁。下面拿控制设备开关（如开灯）示例：   
 1，服务器收到打开deviceId的灯的http请求后，为该次请求生产了一个消息id transactionId，然后带着该transactionId通过mqtt给灯发送控制命令，然后用(deviceId + transactionId).intern()作为锁将线程阻塞wait（timeout超时时间）  
