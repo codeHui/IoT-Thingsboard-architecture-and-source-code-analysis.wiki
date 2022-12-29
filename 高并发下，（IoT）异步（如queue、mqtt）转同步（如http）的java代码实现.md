@@ -39,7 +39,7 @@ scheduleToRuleEngineTimeout 为该次控制设置一个超时时间，比如如�
 ![image](https://user-images.githubusercontent.com/17940498/209895895-d52838b6-9f3f-4ade-8927-c181336ec1d7.png)
   
   
-备注：DeferredResult（重点），Google Futures工具类，java8 函数式编程，Java锁  的知识在本文并未详细讲解，大家可以通过百度有很多其他文章进行学习
+备注：DeferredResult（重点），Google Futures工具类，java8 函数式编程，Java锁  的知识在本文并未详细讲解，大家可以通过百度有很多其他文章进行学习，以及看thingsboard该部分源码
 
 ## 集群横向扩展
 上面的方案二大大提高了单机并发能力，单机总有极限，还得支持集群横向扩展  
