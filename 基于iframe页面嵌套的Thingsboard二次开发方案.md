@@ -1,2 +1,5 @@
+该方面没有改动Thingsboard源码（如果用收费版，是无法该源码多大），所以想到了通过html的iframe进行页面嵌套
+首先看效果，无缝衔接
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/b529e2cd-688d-4a59-ba2f-2a7175d61725)
+配置原理
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/eb675bc4-4197-4d49-88f5-426642741a4b)
