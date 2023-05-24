@@ -1,4 +1,4 @@
-该方面没有改动Thingsboard源码（如果用收费版，是无法修改源码的），所以想到了通过html的iframe进行页面嵌套。
+该方案没有改动Thingsboard源码（如果用收费版，是无法修改源码的），所以想到了通过html的iframe进行页面嵌套。
 下面看效果，简直无缝衔接
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/b529e2cd-688d-4a59-ba2f-2a7175d61725)
 配置如下，iframe的url拼接了一个静态token，该token就是thingsboard到二次开发系统的customer凭证
