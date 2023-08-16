@@ -2,7 +2,7 @@
 IoT中的电表（水表等一样，就是单调增加的累计数据），会持续上报累计总耗电量，如何能展示每天的耗电量？
 
 # Thingsboard 规则引擎（rule engine）的实现方案
-Thingsboard PE收费版本提供了封装好的统计Node(如果用社区版，也可以尝试自己基于Kafka的流计算实现，大家可以想自己用Kafka实现)
+Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社区版就没这个节点，大家可以尝试理解流计算的思想，也可以尝试自己基于Kafka的流计算实现)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ce26b4a7-3940-4995-a910-7d28d1bd414e)
 
 ## 1，下图为第一个节点，代表了每天会将最大的值存为energyMax
