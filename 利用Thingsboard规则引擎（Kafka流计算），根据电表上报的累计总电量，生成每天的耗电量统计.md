@@ -14,6 +14,7 @@ Thingsboard PE收费版本提供了封装好的统计Node(如果用社区版，�
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/e79c26ff-f5da-45e9-89bf-e94be4fd86e7)
 
 # 扩展：展示每层，每栋楼的总耗电量
+可以参考官方教程：https://thingsboard.io/docs/user-guide/rule-engine-2-0/tutorials/aggregate-incoming-data-stream/
 ## 配置（需要配置设备属于哪一层的关系）
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/300debc7-bece-4525-b2c2-1b2451780656)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/6a1d217a-8277-459f-8d90-1e47a3b5e427)
