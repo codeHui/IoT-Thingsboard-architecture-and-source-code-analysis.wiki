@@ -20,4 +20,5 @@ Thingsboard PE版本提供了封装好的统计Node(基于Kafka的流计算实�
 ## 效果
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ee9c8a64-d2f8-48bc-b6b3-59e727cdb15e)
 
-# 缺点
+# 讨论
+针对该场景，是否有更好基于thingsboard的集成方案，欢迎给出建议
