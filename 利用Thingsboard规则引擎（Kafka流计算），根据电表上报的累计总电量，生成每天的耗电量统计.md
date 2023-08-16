@@ -21,5 +21,5 @@ Thingsboard PE收费版本提供了封装好的统计Node(如果用社区版，�
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ee9c8a64-d2f8-48bc-b6b3-59e727cdb15e)
 
 # 讨论
-针对该场景，是否有更好基于thingsboard的集成方案，欢迎给出建议
+针对该场景，是否有更好基于thingsboard的集成方案，欢迎给出建议。 
 该方案的优点就是快，不用写代码
