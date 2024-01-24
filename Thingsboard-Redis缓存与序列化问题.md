@@ -5,6 +5,6 @@
 
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/e3990630-f724-426a-9621-7c8db9e0c88f)
 怎么解决了，就是把redis缓存清空就好了，我和Thingsboard确认了他们的缓存设计原则是删除缓存不会影响页面。  
-而且我建议他们把upgrade后，要执行`redis-cli flushall`清空的这步操作，他们说接受建议后面会维护到官方的更新文档里，作为更新服务后的常规操作。
+而且我建议他们把upgrade后，要执行`redis-cli flushall`清空的这步操作，他们说接受建议后面会维护到官方的更新文档里，作为更新服务后的常规操作（下图为证，现在没有，后面他们应该会加上这一步）。
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/31749c45-1aa6-436e-b94e-c0f5b047b65a)
 
