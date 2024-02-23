@@ -21,12 +21,9 @@ Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社�
 ## 效果
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ee9c8a64-d2f8-48bc-b6b3-59e727cdb15e)
 
-# 讨论
-针对该场景，是否有更好基于thingsboard的集成方案，欢迎给出建议。
-
 # 后续优化方案
 上面方案不可以实时显示当日的统计，下面新方案可以实时显示所有电表及其所属的楼层与建筑，当日和当月的实时统计
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/6573a9f6-cf3e-4f8f-868f-d64dde500633)
 
   
-该方案的优点就是快，不用写代码
+
