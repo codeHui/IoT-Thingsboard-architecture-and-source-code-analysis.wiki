@@ -12,10 +12,21 @@
 
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/a2236200-a3f9-49db-a95a-6c88b6fa6696)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/7ff5e9e1-f589-4dcc-9e46-7edb2452ab9f)
+我下面的代码路径就展示Cassandra的路径，如果是用PostgreSQL,就看另外一个实现
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/73792035-d981-453b-850f-0b0ac8d03d6f)
 - 返回前端的时间戳ts，实际是每个时间段开始和结束时间段中间值
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/2b5471f7-8fbf-4952-af03-85002de1f537)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/bb42b677-c413-48ec-ab13-f916184bee97)
+- Cassandra 查询统计数据
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/9fe077e1-7275-46a0-a520-536f8b3cb297)
+-- getPartitionsFuture ，根据时序时间段的开始结束时间，从数据库获取Cassandra的分区
+Cassandra的某个设备的某个字段的某个时间段（默认一个月）分区，是维护在数据库中的
+-- getFetchChunksAsyncFunction 將所有分区的数据查出来（多个分区并发查询）
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/8c5a9e52-7122-4d54-8b5f-dbd63bd4aacc)
+-- AggregatePartitionsFunction 将所有分区数据进行统计
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/067cd508-9df9-44ca-824e-2a8e62d288c4)
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/441ef79d-eab0-415f-b27a-2ecc95ab5c93)
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/bd1b0e9f-a36d-4860-8e92-0c5b5e6104f7)
 
 
 
