@@ -24,9 +24,11 @@
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/9fe077e1-7275-46a0-a520-536f8b3cb297)
   - getPartitionsFuture ，根据时序时间段的开始结束时间，从数据库获取Cassandra的分区List
 Cassandra的某个设备的某个字段的某个时间段（默认一个月）分区，是维护在数据库中的
-  - getFetchChunksAsyncFunction 將所有分区的数据查出来（多个分区并发查询）
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/f7e7dddb-1545-4a4f-ac52-62c4a09d6736)
+
+  - getFetchChunksAsyncFunction 根据分区List，將所有分区的原始数据查出来（多个分区并发查询）
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/8c5a9e52-7122-4d54-8b5f-dbd63bd4aacc)
-  - AggregatePartitionsFunction 将所有分区数据进行统计
+  - AggregatePartitionsFunction 将所有分区的原始数据进行统计
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/067cd508-9df9-44ca-824e-2a8e62d288c4)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/441ef79d-eab0-415f-b27a-2ecc95ab5c93)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/bd1b0e9f-a36d-4860-8e92-0c5b5e6104f7)
