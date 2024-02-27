@@ -5,7 +5,8 @@
 - request
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/d06ebb1b-1001-4a27-8df3-9e3a5930c8df)
 
-- response (所以是后端做的统计如SUM)
+- response (所以是后端做的统计如SUM) 
+
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/49a850c1-6f17-4866-a842-6f4575b3fdc0)
 
 # 后端部分代码
