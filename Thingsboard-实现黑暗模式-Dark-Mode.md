@@ -168,7 +168,7 @@ https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/695c353a-be8b-439a-bb62-a5861950ee06)
 
 # 实现原理
-CSS 文件其实是我从官方demo里面扒出来的
+CSS 文件其实是我从官方demo里面扒出来的. 
 然后我把JS多加了一段jquery,使dashboard最上面的bar也跟随switch变化为黑暗模式的颜色
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/60bff443-c16a-4bb6-a2a9-efbd676006a8)
 
