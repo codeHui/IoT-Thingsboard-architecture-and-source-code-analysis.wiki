@@ -163,3 +163,6 @@ gridster-item:not(.tb-noselect) > .tb-widget-container > .tb-widget {
 }
 ```
 # 2, 导入我已经写好的黑暗模式切换组件，放到自己想放到地方
+黑暗模式切换组件的导出JSON文件
+https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/blob/main/files/DarkModeSwitch.json
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/695c353a-be8b-439a-bb62-a5861950ee06)
