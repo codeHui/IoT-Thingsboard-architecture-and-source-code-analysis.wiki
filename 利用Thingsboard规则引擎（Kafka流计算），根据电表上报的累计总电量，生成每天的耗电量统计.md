@@ -28,6 +28,10 @@ Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社�
 
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/68a9836f-86a7-42cf-97ce-a2f556001ae6)
 
-
+# 基于自定义extension的方案
+如果用社区版，可能没那么方便用我上面的方案。   
+其实可以基于extension（https://thingsboard.io/docs/user-guide/contribution/rule-node-development/）去实现。
+也就是说弄两个tenant，第一tenant在extension去做自定义的统计，比如把昨天的最大值放到数据库，今天实时数据减去昨天最大数据，就是今天的实时统计数据，历史数据自己都可以利用extension去存储
+这个extension我就暂时不详细写了（时间关系），如果有人需要的话，可以留言，我可能就单独弄一遍文章详细说下
   
 
