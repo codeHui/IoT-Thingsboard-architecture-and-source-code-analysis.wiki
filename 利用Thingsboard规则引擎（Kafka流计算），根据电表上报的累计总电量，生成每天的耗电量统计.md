@@ -1,7 +1,7 @@
 # 需求场景
 IoT中的电表（水表等一样，就是单调增加的累计数据），会持续上报累计总耗电量，如何能展示每天的耗电量？
 
-# Thingsboard 规则引擎（rule engine）的实现方案
+# 方案一（PE专业版）：Thingsboard 规则引擎（rule engine）的实现方案
 Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社区版就没这个节点，大家可以尝试理解流计算的思想，也可以尝试自己基于Kafka的流计算实现)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ce26b4a7-3940-4995-a910-7d28d1bd414e)
 
@@ -21,14 +21,14 @@ Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社�
 ## 效果
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/ee9c8a64-d2f8-48bc-b6b3-59e727cdb15e)
 
-# 后续优化方案
+# 方案二（PE专业版）：方案一的后续优化方案
 上面方案不可以实时显示当日的统计，下面新方案可以实时显示所有电表及其所属的楼层与建筑，当日和当月的实时统计
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/6573a9f6-cf3e-4f8f-868f-d64dde500633)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/65e70d4d-dcc7-43f0-9150-652b130993a3)
 
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/68a9836f-86a7-42cf-97ce-a2f556001ae6)
 
-# 基于自定义extension的方案
+# 方案二（免费社区版）：基于自定义extension的方案
 如果用社区版，可能没那么方便用我上面的方案。   
 其实可以基于extension（https://thingsboard.io/docs/user-guide/contribution/rule-node-development/）去实现。
 也就是说弄两个tenant，第一tenant在extension去做自定义的统计，比如把昨天的最大值放到数据库，今天实时数据减去昨天最大数据，就是今天的实时统计数据，历史数据自己都可以利用extension去存储
