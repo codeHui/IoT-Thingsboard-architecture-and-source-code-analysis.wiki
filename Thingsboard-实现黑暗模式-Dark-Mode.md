@@ -1,3 +1,8 @@
+# 先上效果
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/772999a1-a64b-4e1d-9757-ad198784879a)
+
+![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/01024482-fdc3-4317-8349-60fa4433c580)
+
 # 1,增加黑暗模式的CSS
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/5baf1308-af27-43d9-abe3-a3c5bccc69de)
 ```
