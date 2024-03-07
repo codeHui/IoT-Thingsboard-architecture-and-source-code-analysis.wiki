@@ -36,9 +36,12 @@ Thingsboard PE收费版本提供了封装好的统计节点 (如果大家用社�
 如果用社区版，可能没那么方便用我上面的方案。   
 其实可以基于extension（  
 https://thingsboard.io/docs/user-guide/contribution/rule-node-development  
-）去实现。
-也就是说弄两个tenant，第一tenant在extension去做自定义的统计，比如把昨天的最大值放到数据库，今天实时数据减去昨天最大数据，就是今天的实时统计数据，历史数据自己都可以利用extension去存储
-这个extension我就暂时不详细写了（时间关系），如果有人需要的话，可以留言，我可能就单独弄一遍文章详细说下
+）去实现。  
+也就是说弄两个tenant，  
+设备数据上报到第一tenant，该tenant在extension去做自定义的统计，比如把昨天的最大值放到数据库，今天实时数据减去昨天最大数据，就是今天的实时统计数据，历史数据自己都可以利用extension去存储  
+然后第一个tenant把处理好的数据通过http（http(s)://$THINGSBOARD_HOST_NAME/api/v1/$ACCESS_TOKEN/telemetry
+）发给第二个tenant（分两个tenant的好处是分层思想，比如容易debug）
+这个extension方案我就暂时不详细写了（时间关系），如果有人需要的话，可以留言，我可能就单独弄一遍文章详细说下
   
 
 # 并发问题
