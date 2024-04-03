@@ -26,5 +26,5 @@
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/73c171f6-e6dc-4aa2-a637-c6b10e2b88bf)
 
 
-如下图的web页面，大家可以看到url成功拼接到了Thingsboard的动态token，那么二次开发的系统就可以对该动态token进行进一步的安全校验（1，jwt是否有效期内, 2，用户权限校验）
+如下图的web页面，大家可以看到url成功拼接到了Thingsboard的动态jwt token，那么二次开发的系统就可以对该动态token进行进一步的安全校验（1，jwt是否有效期内, 2，用户权限校验）
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/5744a441-1ce7-4373-9802-322ef9739cd7)
