@@ -5,6 +5,18 @@
 
 配置如下，iframe的url拼接了一个静态token（可手动轮换，这里映射了一个customerId，所以可以给不同customer创建不同的dashboard），该token就是thingsboard到二次开发系统的customer凭证
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/4131d6c5-e048-481f-9b3f-c6c5631a14f8)
+```
+.card {
+    font-weight: bold;
+    font-size: 32px;
+    color: #999;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+```
 
 # 二期優化：安全校驗增強
 上面一个静态url可以一直访问一个网站（如果没轮换token的话），其实不符合最佳安全实践，可以拼接上Thingsboard的jwt token进行校验，如下面代码  
