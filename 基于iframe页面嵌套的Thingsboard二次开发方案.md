@@ -7,7 +7,7 @@
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/4131d6c5-e048-481f-9b3f-c6c5631a14f8)
 
 # 二期優化：安全校驗增強
-上面一个url可以一直访问一个网站（如果没轮换token的话），其实不符合最佳安全实践，可以拼接上Thingsboard的jwt token进行校验，如下面代码  
+上面一个静态url可以一直访问一个网站（如果没轮换token的话），其实不符合最佳安全实践，可以拼接上Thingsboard的jwt token进行校验，如下面代码  
 
 * HTML Card
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/a52fc3e4-fa27-46a0-9440-fce6024414db)
