@@ -173,3 +173,5 @@ CSS 文件其实是我从官方demo里面扒出来的.
 然后我把JS多加了一段jquery,使dashboard最上面的bar也跟随switch变化为黑暗模式的颜色
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/60bff443-c16a-4bb6-a2a9-efbd676006a8)
 
+# 后续：官方9个月后也出dark mode的博客了，看懂英语的也可以看官方博客多个参考
+https://thingsboard.io/blog/dark-mode-for-a-dashboard/
