@@ -351,12 +351,17 @@ CMD ["start-tb.sh"]
 然后用下面命令就可以run起来，然后访问 http://localhost:8080/login  
 `docker run -it -p 8080:9090 -p 1883:1883 --name tbCe --user root thingsboard/tb-ce`
 
-# 额外说明
+# 额外源码解释
 ## 也可以在pom.xml里面进行数据库url修改
 我上面教程的第一步是在thingsboard.yml里面对数据库url默认值进行了修改，然后重新maven打包，但你可以直接在Dockerfile里面进行覆盖（如下图原始的dockerfile的这几个参数，就是和thingsboard.yml的参数一致，这里配置了就可以覆盖）
 ![image](https://github.com/user-attachments/assets/fc5a223e-ed80-4d8b-b37c-b060c05822fb)
 ## pom.xml是根据application下打包出来的deb文件，进而打包出docker image的
 ![image](https://github.com/user-attachments/assets/d3298763-2063-4900-a39c-fbaff1686a9c)
+
+# 优化讨论
+我目前发现上面的pom.xml build一次要10分钟，有点慢，不知道是不是可以优化下
+包括其他发现可以优化的地方，欢迎分享下
+[欢迎讨论区留言](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/discussions)
 
 
 
