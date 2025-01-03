@@ -231,9 +231,11 @@ CMD ["start-tb.sh"]
 # 额外源码解释
 ## 也可以在pom.xml里面进行数据库url修改
 我上面教程的第一步是在thingsboard.yml里面对数据库url默认值进行了修改，然后重新maven打包，但你可以直接在Dockerfile里面进行覆盖（如下图原始的dockerfile的这几个参数，就是和thingsboard.yml的参数一致，这里配置了就可以覆盖）  
-我目前保持在thingsboard.yml里修改数据库的一个原因是，我是在本地单独启动的application项目，连接阿里云的Postgresql，对其进行数据库初始化  
-更推荐的方式是把数据库配置放到docker-compose.yml里面，如Thingsboard官方install文档里一样，也就是docker的image里面不会有数据库的账号密码
-![image](https://github.com/user-attachments/assets/fc5a223e-ed80-4d8b-b37c-b060c05822fb)
+（我目前保持在thingsboard.yml里修改数据库的一个原因是，我是在本地单独启动的application项目，连接阿里云的Postgresql，对其进行数据库初始化）  
+![image](https://github.com/user-attachments/assets/fc5a223e-ed80-4d8b-b37c-b060c05822fb)  
+更推荐的方式是把数据库配置放到docker-compose.yml里面，如Thingsboard官方install文档里一样，也就是docker的image里面不会有数据库的账号密码  
+![image](https://github.com/user-attachments/assets/1e6e88fe-ec8f-486b-a68c-be65879aec3d)
+
 ## pom.xml是根据application下打包出来的deb文件，进而打包出docker image的
 ![image](https://github.com/user-attachments/assets/d3298763-2063-4900-a39c-fbaff1686a9c)
 
