@@ -1,5 +1,5 @@
 # 前端二次开发方案
-- 方案1：我之前利用html iframe页面嵌套实现的自定义前端页面（react写的），好处是不用动Thingsboard源码，直接用自己熟悉的语言写单独的前端项目
+- 方案1：我之前利用html iframe页面嵌套实现的自定义前端页面（react写的），好处是不用动Thingsboard源码，直接用自己熟悉的语言写单独的前端项目  
 [基于iframe页面嵌套的Thingsboard二次开发方案](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/wiki/%E5%9F%BA%E4%BA%8Eiframe%E9%A1%B5%E9%9D%A2%E5%B5%8C%E5%A5%97%E7%9A%84Thingsboard%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88)  
 - 方案2：官方dashboard支持写Angular的插件（好处也是不用动源码，缺点就是和方案1一样，页面会被局限在dashboard里面了）  
 https://thingsboard.io/docs/user-guide/contribution/widgets-development/
@@ -15,3 +15,6 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 `ng g module hello --routing`  
 `ng g c hello`  
 ![image](https://github.com/user-attachments/assets/2f7cbd67-172c-4fed-8885-650bf1b318d6)
+然后你就能看到`ui-ngx\src\app\modules\home\pages`下多了一个hello的页面模块  
+![image](https://github.com/user-attachments/assets/3bf0effa-1b4e-4f06-a523-5974d6322b99)
+
