@@ -18,8 +18,10 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 然后你就能看到`ui-ngx\src\app\modules\home\pages`下多了一个hello的页面模块  
 ![image](https://github.com/user-attachments/assets/3bf0effa-1b4e-4f06-a523-5974d6322b99)
 
+## 2，在hello模块里面配置路由
+![image](https://github.com/user-attachments/assets/4c5ce8a6-4ebb-40b3-b8bd-3c2f550c61d4)
 
-## 2，将hello加入菜单路由  
+## 2，将hello加入系统菜单  
 ![image](https://github.com/user-attachments/assets/76f1e870-9846-4d38-a0e4-b144fa52cb08)
 
 ![image](https://github.com/user-attachments/assets/709469c1-dee3-4e97-a0d8-186e6a86e4b7)
