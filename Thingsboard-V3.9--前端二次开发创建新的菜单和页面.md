@@ -9,7 +9,7 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 1. Thingsboard V3.9的 Angular 版本由 15 升级到了最新的 18
 
 # 教程
-## 1.新增一个hello页面
+## 1.新增一个hello页面模块
 命令行cd到 `ui-ngx\src\app\modules\home\pages` 文件夹下  
 执行下面两个命令（如果提示ng命令识别不到，先安装下Angular命令行工具`npm install -g @angular/cli`）  
 `ng g module hello --routing`  
@@ -21,7 +21,7 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 ## 2，在hello模块里面配置路由
 ![image](https://github.com/user-attachments/assets/4c5ce8a6-4ebb-40b3-b8bd-3c2f550c61d4)
 
-## 2，将hello加入系统菜单  
+## 3，将hello加入系统菜单  
 ![image](https://github.com/user-attachments/assets/76f1e870-9846-4d38-a0e4-b144fa52cb08)
 
 ![image](https://github.com/user-attachments/assets/709469c1-dee3-4e97-a0d8-186e6a86e4b7)
