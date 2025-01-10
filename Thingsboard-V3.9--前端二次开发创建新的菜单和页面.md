@@ -9,7 +9,7 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 1. Thingsboard V3.9的 Angular 版本由 15 升级到了最新的 18
 
 # 教程
-## 1.新增一个hello页面模块
+## 1. 新增一个hello页面模块
 命令行cd到 `ui-ngx\src\app\modules\home\pages` 文件夹下  
 执行下面两个命令（如果提示ng命令识别不到，先安装下Angular命令行工具`npm install -g @angular/cli`）  
 `ng g module hello --routing`  
@@ -18,13 +18,14 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 然后你就能看到`ui-ngx\src\app\modules\home\pages`下多了一个hello的页面模块  
 ![image](https://github.com/user-attachments/assets/3bf0effa-1b4e-4f06-a523-5974d6322b99)
 
-## 2，在hello模块里面配置路由
+## 2. 在hello模块里面配置路由
 ![image](https://github.com/user-attachments/assets/4c5ce8a6-4ebb-40b3-b8bd-3c2f550c61d4)
 
-## 3，将hello加入系统菜单  
-* `home-pages.module.ts` 里加入新页面
+## 3. 将hello加入系统菜单  
+### 3.1 `home-pages.module.ts` 里加入新页面
 ![image](https://github.com/user-attachments/assets/76f1e870-9846-4d38-a0e4-b144fa52cb08)
-* `menu.models.ts` 里加入新页面  
+### 3.2 * `menu.models.ts` 里加入新页面  
+增加新页面MenuId的配置
 ![image](https://github.com/user-attachments/assets/709469c1-dee3-4e97-a0d8-186e6a86e4b7)
 ![image](https://github.com/user-attachments/assets/448d75ba-e103-4929-809f-c91008090386)
 ```
@@ -39,9 +40,10 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
     }
   ],
 ```
-给tenant admin加入新页面的权限（我是用默认demo的tenant@thingsboard.org账号登录的，给这个账号的角色(`Authority.TENANT_ADMIN`)加权限）
+给TENANT_ADMIN角色加入新页面的权限（我是用默认demo的tenant@thingsboard.org账号登录的，给这个账号的角色(`Authority.TENANT_ADMIN`)加权限）
 ![image](https://github.com/user-attachments/assets/77c4e301-bfb2-4235-b5b2-dfbdc26f56c2)
-上面这一步其实也可以用下面的方式替代（大家不用尝试，用上面一步的方法就行，我这边列出来只是为了让大家理解更多），在`menu.service.ts`的buildMenu直接push新的页面，所以这边是增加页面目录的代码，如果你点进去buildUserMenu，就会发现会引用到上面的`Authority.TENANT_ADMIN`配置  
+
+额外说明：上面这一步其实也可以用下面截图的方式替代（大家不用做这部分，用上面一步的方法就行，我这边列出来只是为了让大家理解更多）: 在`menu.service.ts`的buildMenu直接push新的页面，所以这边是增加页面目录的代码，如果你点进去buildUserMenu，就会发现会引用到上面的`Authority.TENANT_ADMIN`配置  
 ![image](https://github.com/user-attachments/assets/5567e506-4d7c-41e2-877c-f264ae30473d)
 
 
