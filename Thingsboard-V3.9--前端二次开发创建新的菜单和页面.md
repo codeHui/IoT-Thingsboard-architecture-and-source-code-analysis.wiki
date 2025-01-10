@@ -22,8 +22,30 @@ https://thingsboard.io/docs/user-guide/contribution/widgets-development/
 ![image](https://github.com/user-attachments/assets/4c5ce8a6-4ebb-40b3-b8bd-3c2f550c61d4)
 
 ## 3，将hello加入系统菜单  
+* `home-pages.module.ts` 里加入新页面
 ![image](https://github.com/user-attachments/assets/76f1e870-9846-4d38-a0e4-b144fa52cb08)
-
+* `menu.models.ts` 里加入新页面  
 ![image](https://github.com/user-attachments/assets/709469c1-dee3-4e97-a0d8-186e6a86e4b7)
+![image](https://github.com/user-attachments/assets/448d75ba-e103-4929-809f-c91008090386)
+```
+  [
+    MenuId.hello,
+    {
+      id: MenuId.hello,
+      name: 'hello',
+      type: 'link',
+      path: '/hello',
+      icon: 'home'
+    }
+  ],
+```
+给tenant admin加入新页面的权限（我是用默认demo的tenant@thingsboard.org账号登录的，给这个账号的角色(`Authority.TENANT_ADMIN`)加权限）
+![image](https://github.com/user-attachments/assets/77c4e301-bfb2-4235-b5b2-dfbdc26f56c2)
+上面这一步其实也可以用下面的方式替代（大家不用尝试，用上面一步的方法就行，我这边列出来只是为了让大家理解更多），在`menu.service.ts`的buildMenu直接push新的页面，所以这边是增加页面目录的代码，如果你点进去buildUserMenu，就会发现会引用到上面的`Authority.TENANT_ADMIN`配置  
+![image](https://github.com/user-attachments/assets/5567e506-4d7c-41e2-877c-f264ae30473d)
+
+
+
+
 
 
