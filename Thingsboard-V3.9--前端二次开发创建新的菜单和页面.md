@@ -3,7 +3,9 @@
 [基于iframe页面嵌套的Thingsboard二次开发方案](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/wiki/%E5%9F%BA%E4%BA%8Eiframe%E9%A1%B5%E9%9D%A2%E5%B5%8C%E5%A5%97%E7%9A%84Thingsboard%E4%BA%8C%E6%AC%A1%E5%BC%80%E5%8F%91%E6%96%B9%E6%A1%88)  
 - 方案2：官方dashboard支持写Angular的插件（好处也是不用动源码，缺点就是和方案1一样，页面会被局限在dashboard里面了）  
 https://thingsboard.io/docs/user-guide/contribution/widgets-development/
-- 方案3：本次教程则是修改Thingsboard源码，新增一个菜单和页面
+- 方案3：本次教程则是修改Thingsboard源码，新增一个菜单页面，先展示下效果
+![image](https://github.com/user-attachments/assets/34d56f33-e015-4f43-977f-266bd1919f26)
+
 
 # Angular版本说明
 1. Thingsboard V3.9的 Angular 版本由 15 升级到了最新的 18
