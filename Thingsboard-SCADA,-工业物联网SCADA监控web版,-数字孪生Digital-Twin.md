@@ -1,6 +1,6 @@
 # 效果
 Thingsboard v3.8和3.9重点支持了SCADA，效果如下（组件是实时动态变化的，图中的按钮都可以点击进行控制或者弹出详情）
-![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/284b2ac2a5b449c6adc7a64924e0784f.png)这里我还可以吹下牛：现在能支持SCADA这个功能，还得多谢我在Github提的这个需求被他们架构师采纳了（附上Github Feature Request 证据 https://github.com/thingsboard/thingsboard/issues/8514）。
+![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/284b2ac2a5b449c6adc7a64924e0784f.png)这里我还可以吹下牛：现在能支持SCADA这个功能，还得多谢我在Github提的这个需求被他们架构师采纳了（附上Github Feature Request 证据 https://github.com/thingsboard/thingsboard/issues/8514 )  
 另外我这边也都买了Thingsboard专业版，我给Thingsboard提的bug和优化，被Thingsboard采用的都超过10多个了（有收费版的技术支持系统，提问题24小时内回复，另外我和Thingsboard的不同工程师都在线交流过几次，所以都能了解些Thingsboard网上没有的资料）。
 ![在这里插入图片描述](https://i-blog.csdnimg.cn/direct/b3f1b6aa5c8743349eb3eec3a42dbb39.png) 
 # 如何用Thingsboard免费版跑起来这个SCADA Demo
