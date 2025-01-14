@@ -49,8 +49,13 @@ Thingsboard V3.9的 Angular 版本由 15 升级到了最新的 18
 ## 如下，新的hello菜单页面就加好了，然后你可以在hello模块实现二次开发的web界面
 ![image](https://github.com/user-attachments/assets/34d56f33-e015-4f43-977f-266bd1919f26)
 
-# 后续
-可能一周内还会在这里补充前后端api对接以及后端对hello页面权限控制的教程
+# 教程2-对接后端
+首先看后端权限是用的spring security，基于role的权限控制（RBAC Role Based Access Control）
+![image](https://github.com/user-attachments/assets/b0238bb4-8bfa-4336-9434-cd4ee2f255ba)
+![image](https://github.com/user-attachments/assets/84061a71-c5c2-4ab3-af35-c44007eca368)
+
+所以我这边利用Thingsboard的Java Controller做权限控制，但具体业务代码为了快速开发，解耦，和方便维护，我选择和Thingsboard源码分离。所以在Controller里面，我会用http调用其他的服务（你可以用你自己擅长的框架写，我用我们现有的springbooot + Mybatis框架）
+
 
 
 
