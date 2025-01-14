@@ -33,6 +33,11 @@ Cassandra的某个设备的某个字段的某个时间段（默认一个月）�
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/441ef79d-eab0-415f-b27a-2ecc95ab5c93)
 ![image](https://github.com/codeHui/IoT-Thingsboard-architecture-and-source-code-analysis/assets/17940498/bd1b0e9f-a36d-4860-8e92-0c5b5e6104f7)
 
+# 相关信息
+* 如果你想通过http API获取某个设备某个时间段的数据（包括选择统计方式），请调用这个API
+![image](https://github.com/user-attachments/assets/6916e5e3-4116-4abf-89f6-3774e93f9db2)
+
+
 
 
 
