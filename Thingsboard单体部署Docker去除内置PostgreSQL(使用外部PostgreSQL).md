@@ -63,7 +63,7 @@ CMD ["start-tb.sh"]
 2. 删除docker文件夹下项目启动脚本有关数据库的部分
 ![image](https://github.com/user-attachments/assets/269dafc7-1782-4da0-aac4-3b34cd813caa)
 3. 修改tb文件夹下的pom.xml,刪除有关Cassandra和image push等不用的部分
-这样重新打包下，就会用docker-cs文件夹下dockerfile打包出无内置数据库的image
+这样重新打包下，就会用docker-ce文件夹下dockerfile打包出无内置数据库的image
 ![image](https://github.com/user-attachments/assets/bedb6973-f1ac-4842-861a-c32a623680a7)  
 ```
 <!--
