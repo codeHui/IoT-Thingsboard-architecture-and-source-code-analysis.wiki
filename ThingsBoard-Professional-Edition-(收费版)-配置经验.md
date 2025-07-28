@@ -1,5 +1,5 @@
 # 高级CSS功能
-比如我想把这个红框内的内容隐藏
+比如我想把这个红框内的内容隐藏 
 <img width="356" height="115" alt="image" src="https://github.com/user-attachments/assets/0a3a51b4-5e40-4fab-9a88-3f256dde0bf0" />
 
 可以在这里配置 
